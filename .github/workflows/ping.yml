@@ -1,0 +1,12 @@
+name: Ping Bot
+on:
+  schedule:
+    - cron: '*/5 * * * *' # Запуск каждые 5 минут
+  workflow_dispatch: # Позволяет запустить вручную
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping URL
+        run: curl -s "https://sstm.pythonanywhere.com/check?secret=f8b985c9f0ade413487d3dd99d39e9e6"
